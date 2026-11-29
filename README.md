@@ -11,12 +11,12 @@ they're placed.
 ## Running it
 
 ```bash
-make start         # first run: copies .env.template, installs, and runs the standalone page on port 3800
-make run.server    # the service on port 3801: the built remote at /client, the tracks at /files
+make start         # first run: copies .env.template to .env and stops; fill in every value, then run it again
+make run.server    # the service on MUSIC_VISUALISER_SERVER_PORT: the built remote at /client, the tracks at /files
 make test          # the clip's file name and type
 ```
 
-On its own dev server the page asks a Ki.CL deployment for the tracks, at the address you set in `KICL_FILES_URL` in your `.env`, so it runs without Google Cloud credentials.
+`make start` runs the standalone page on `PORT` once `.env` is filled in. `.env.template` lists every name, and `CLAUDE.md` says what each one is. On its own dev server the page gets the tracks from this repo's service at `KICL_MUSIC_VISUALISER_URL`, which reads the bucket with your own gcloud credentials (`gcloud auth application-default login`).
 
 ## Routes
 
