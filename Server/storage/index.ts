@@ -1,5 +1,7 @@
 import { Storage, type Bucket } from '@google-cloud/storage';
 
+import * as environment from '@/environment.js';
+
 // The tracks keep the collection's own file names, which never change, so they can be cached for good.
 export const PREFIX = 'music-visualiser/';
 
@@ -9,7 +11,7 @@ let bucket: Bucket | undefined;
 
 export const files = () => {
   return (bucket ??= new Storage().bucket(
-    process.env.GOOGLE_STORAGE_BUCKET_ID ?? ''
+    environment.GOOGLE_STORAGE_BUCKET_ID
   ));
 };
 

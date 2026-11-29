@@ -1,6 +1,5 @@
-# The dev server's port, from .env; whatever already holds it is stopped first.
-DEV_PORT := $(or $(shell grep -E '^PORT=' .env 2>/dev/null | cut -d= -f2),3800)
-SERVER_PORT := $(or $(shell grep -E '^MUSIC_VISUALISER_SERVER_PORT=' .env 2>/dev/null | cut -d= -f2),3801)
+# A value from .env, read when a target needs it.
+env = $(or $(shell grep -E '^$(1)=' .env 2>/dev/null | cut -d= -f2-),$(error $(1) is not set in .env))
 
 build:
 	@echo ⌛ building...
@@ -17,14 +16,15 @@ lint:
 	yarn run lint
 	@echo done
 
+# Whatever already holds a port is stopped first.
 run:
-	@scripts/free-port.sh $(DEV_PORT)
-	@scripts/free-port.sh $(SERVER_PORT)
+	@scripts/free-port.sh $(call env,PORT)
+	@scripts/free-port.sh $(call env,MUSIC_VISUALISER_SERVER_PORT)
 	@echo ⌛ running development...
 	yarn run types; yarn run serve & yarn run build:watch & yarn run development
 
 run.production:
-	@scripts/free-port.sh $(DEV_PORT)
+	@scripts/free-port.sh $(call env,PORT)
 	@echo ⌛ running production...
 	yarn run build && NODE_ENV=production yarn run serve
 
@@ -34,7 +34,7 @@ run.server:
 
 start:
 	@echo ⌛ starting...
-	@test -f .env || cp .env.template .env
+	@test -f .env || { cp .env.template .env; echo "Fill in every value in .env, then run make start again."; exit 1; }
 	yarn install
 	@$(MAKE) run
 
