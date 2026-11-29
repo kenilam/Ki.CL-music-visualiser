@@ -16,7 +16,7 @@ make run.server    # the service on port 3801: the built remote at /client, the 
 make test          # the clip's file name and type
 ```
 
-On its own dev server the page asks dev (`KICL_FILES_URL`) for the tracks, so it runs without Google Cloud credentials.
+On its own dev server the page asks a Ki.CL deployment for the tracks, at the address you set in `KICL_FILES_URL` in your `.env`, so it runs without Google Cloud credentials.
 
 ## Routes
 
