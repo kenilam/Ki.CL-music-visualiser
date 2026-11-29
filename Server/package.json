@@ -1,5 +1,5 @@
 {
-  "name": "@ki-cl/music-visualiser-server",
+  "name": "server",
   "version": "0.1.0",
   "type": "module",
   "private": true,
@@ -14,7 +14,7 @@
     "typescript": "7"
   },
   "scripts": {
-    "dev": "tsx watch index.ts",
+    "serve": "tsx --tsconfig tsconfig.json index.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   }
 }
