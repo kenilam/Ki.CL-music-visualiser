@@ -1,0 +1,37 @@
+{
+  "name": "ki-cl-music-visualiser",
+  "version": "0.1.0",
+  "description": "Ki.CL music visualiser: lo-fi tracks drawn as they play",
+  "type": "module",
+  "private": true,
+  "packageManager": "yarn@4.17.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "Client",
+    "Server"
+  ],
+  "scripts": {
+    "build": "yarn workspace @ki-cl/music-visualiser run build",
+    "development": "yarn workspace @ki-cl/music-visualiser run types; yarn workspace @ki-cl/music-visualiser run dev",
+    "lint": "oxlint",
+    "production": "yarn build && NODE_ENV=production tsx --tsconfig Server/tsconfig.json Server/index.ts",
+    "server": "yarn workspace @ki-cl/music-visualiser-server run dev",
+    "start": "yarn run development",
+    "test": "yarn workspace @ki-cl/music-visualiser run test",
+    "typecheck": "yarn workspace @ki-cl/music-visualiser run typecheck && yarn workspace @ki-cl/music-visualiser-server run typecheck",
+    "types": "yarn workspace @ki-cl/music-visualiser run types"
+  },
+  "author": "Keni Lam",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kenilam/Ki.CL-music-visualiser.git"
+  },
+  "devDependencies": {
+    "oxlint": "^1.76.0",
+    "prettier": "3.9.9",
+    "tsx": "^4.23.1"
+  }
+}

@@ -1,0 +1,40 @@
+import React, { Suspense } from 'react';
+
+// Routes
+import { Navigate, Route } from 'design/router';
+
+// Components
+import { Spinner } from 'design/components';
+
+// Views
+import { Type } from './type';
+
+// Catalog
+import { TYPES } from 'music-visualiser/context';
+
+// Constants
+import { PARAMS } from 'music-visualiser/constants';
+
+const Contents = React.lazy(async () => {
+  const { Contents } = await import('./contents');
+
+  return { default: Contents };
+});
+
+// The station; its index goes to its first type.
+const Group = (
+  <Route
+    path={`:${PARAMS.group}`}
+    element={
+      <Suspense fallback={<Spinner position='inline' />}>
+        <Contents />
+      </Suspense>
+    }
+  >
+    <Route index element={<Navigate replace to={TYPES[0]} />} />
+    {Type}
+    <Route path='*' element={<Navigate replace to='..' />} />
+  </Route>
+);
+
+export { Group };
