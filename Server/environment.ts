@@ -27,3 +27,5 @@ const read = (...names: string[]) => {
 export const PORT = Number(read('MUSIC_VISUALISER_SERVER_PORT', 'PORT'));
 
 export const GOOGLE_STORAGE_BUCKET_ID = read('GOOGLE_STORAGE_BUCKET_ID');
+
+export const KICL_CLIENT_KEY = read('KICL_CLIENT_KEY');

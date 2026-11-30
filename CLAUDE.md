@@ -20,7 +20,7 @@ Every value that changes between machines or deployments comes from `.env`, and 
 
 - `PORT` is the standalone page's port. `MUSIC_VISUALISER_SERVER_PORT` is this service's, since the page holds `PORT` locally. Cloud Run sets only `PORT`, and the service takes it there.
 - `REGISTRY` is the folder of service records the page's own api composes (a leading `~` is your home folder).
-- `KICL_CLIENT_KEY` is the key every service checks first. The page's proxy and its own api send it as `x-client-key` on everything they forward or call, and `make types` sends it with each download, so a browser never sees it. It is the key of the environment the URLs point at.
+- `KICL_CLIENT_KEY` is the key every service checks first. The page's proxy and its own api send it as `x-client-key` on everything they forward or call, and `make types` sends it with each download, so a browser never sees it. The service checks it too, and the deploy's `Words` step reads it from the secret named in the `_CLIENT_KEY_SECRET` substitution. It is the key of the environment the URLs point at.
 - `KICL_API_URL`, `KICL_DESIGN_URL` and `KICL_I18N_URL` are the roots of the units the page places at `/api/client`, `/design` and `/i18n`, and where `make types` downloads their types. `KICL_CORE_URL` is core, for `/assets`. `KICL_MUSIC_VISUALISER_URL` is this repo's own service, for `/music-visualiser` and `/files`.
 - `GOOGLE_STORAGE_BUCKET_ID` is the bucket this service streams the tracks from, under `music-visualiser/`. Locally it reads it with your own gcloud credentials (`gcloud auth application-default login`).
 - `I18N_URL` is the local Ki.CL-i18n service that `make words` sends this repo's English to.
@@ -29,7 +29,7 @@ Every value that changes between machines or deployments comes from `.env`, and 
 
 - `Server/index.ts` serves the built remote at `/client`, sending the `.br` or `.gz` the build wrote beside each file (`Server/precompressed.ts`). Hashed assets are cached for a year, the rest revalidated.
 - `/files/:name` streams a track from `music-visualiser/` in the bucket named by `GOOGLE_STORAGE_BUCKET_ID`, with byte ranges (`Server/storage`). The tracks keep the collection's file names and are cached for good.
-- It stays private behind Cloud Run's invoker check, and `cloudbuild.yaml` stops a deploy that grants `allUsers`.
+- It checks one thing first: every request must carry `x-client-key` matching `KICL_CLIENT_KEY` (`Server/client-key.ts`). It also stays private behind Cloud Run's invoker check for now, and `cloudbuild.yaml` stops a deploy that grants `allUsers`.
 
 ## Client
 
