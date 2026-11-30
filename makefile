@@ -21,7 +21,7 @@ run:
 	@scripts/free-port.sh $(call env,PORT)
 	@scripts/free-port.sh $(call env,MUSIC_VISUALISER_SERVER_PORT)
 	@echo ⌛ running development...
-	yarn run types; yarn run serve & yarn run build:watch & yarn run development
+	yarn run serve & yarn run build:watch & yarn run development
 
 run.production:
 	@scripts/free-port.sh $(call env,PORT)
@@ -46,11 +46,6 @@ test:
 typecheck:
 	@echo ⌛ type checking...
 	yarn run typecheck
-	@echo done
-
-types:
-	@echo ⌛ fetching remote types...
-	yarn run types
 	@echo done
 
 # This repo's English, sent to KICL_I18N_URL in .env the way each deploy's Words step sends it. words.prune also removes the keys the files no longer have.
