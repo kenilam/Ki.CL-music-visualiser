@@ -16,7 +16,7 @@ make run.server    # the service on MUSIC_VISUALISER_SERVER_PORT: the built remo
 make test          # the clip's file name and type
 ```
 
-`make start` runs the standalone page on `PORT` once `.env` is filled in. `.env.template` lists every name, and `CLAUDE.md` says what each one is. On its own dev server the page gets the tracks from this repo's service at `KICL_MUSIC_VISUALISER_URL`, which reads the bucket with your own gcloud credentials (`gcloud auth application-default login`).
+`make start` runs the page on `PORT` once `.env` is filled in. `.env.template` lists every name, and `CLAUDE.md` says what each one is. On its own dev server the page gets the tracks from this repo's service at `KICL_MUSIC_VISUALISER_URL`, which reads the bucket with your own gcloud credentials (`gcloud auth application-default login`).
 
 ## Routes
 
@@ -64,7 +64,8 @@ Client/src/
           play/        /play: an outlet, matched by the track
           article/     the picture, and the gate or the player over it
   preview/             exposed as ./preview: the picture with nothing playing
-  standalone/          the page this repo serves on its own, with its own session gate
+  app.tsx              the page this repo serves on its own, around the remote
+  session/             the page's own session gate
 Server/
   index.ts             the built remote at /client, the tracks at /files
   storage/             the bucket, and a handler that answers byte ranges
