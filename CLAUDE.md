@@ -29,7 +29,7 @@ Every value that changes between machines or deployments comes from `.env`, and 
 
 - `Server/index.ts` serves the built remote at `/client`, sending the `.br` or `.gz` the build wrote beside each file (`Server/precompressed.ts`). Hashed assets are cached for a year, the rest revalidated.
 - `/files/:name` streams a track from `music-visualiser/` in the bucket named by `GOOGLE_STORAGE_BUCKET_ID`, with byte ranges (`Server/storage`). The tracks keep the collection's file names and are cached for good.
-- It checks one thing first: every request must carry `x-client-key` matching `KICL_CLIENT_KEY` (`Server/client-key.ts`). It also stays private behind Cloud Run's invoker check for now, and `cloudbuild.yaml` stops a deploy that grants `allUsers`.
+- It checks one thing first: every request must carry `x-client-key` matching `KICL_CLIENT_KEY` (`Server/client-key.ts`). Cloud Run lets anyone reach it, so the key is what keeps it closed.
 
 ## Client
 
