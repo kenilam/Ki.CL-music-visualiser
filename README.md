@@ -188,7 +188,7 @@ only, terms).
 
 A merge into `develop` runs `cloudbuild.yaml` on the `ki-cl-music-visualiser-develop` trigger, which deploys
 `ki-cl-music-visualiser-dev`. The Release workflow fast-forwards `main` to `develop`, and `ki-cl-music-visualiser-main`
-deploys `ki-cl-music-visualiser`. Each build stops if the service lets anyone invoke it (`Private`), then sends its
+deploys `ki-cl-music-visualiser`. Each build then sends its
 English (`Words`) and deploys. Both services read the tracks from the bucket in `GOOGLE_STORAGE_BUCKET_ID`, so their
 service account needs to read it.
 
