@@ -9,7 +9,7 @@ make start            # first run: copies .env.template to .env and stops for yo
 make run              # the standalone page on PORT, with this service (`yarn serve`) and the remote's watch build (`yarn build:watch`)
 make run.server       # the service on MUSIC_VISUALISER_SERVER_PORT
 make test             # node:test through tsx
-make words            # this repo's English to the local Ki.CL-i18n at I18N_URL; words.prune removes keys the code no longer reads
+make words            # this repo's English to Ki.CL-i18n at KICL_I18N_URL; words.prune removes keys the code no longer reads
 make typecheck        # both workspaces
 make lint
 ```
@@ -21,9 +21,8 @@ Every value that changes between machines or deployments comes from `.env`, and 
 - `PORT` is the standalone page's port. `MUSIC_VISUALISER_SERVER_PORT` is this service's, since the page holds `PORT` locally. Cloud Run sets only `PORT`, and the service takes it there.
 - `REGISTRY` is the folder of service records the page's own api composes (a leading `~` is your home folder).
 - `KICL_CLIENT_KEY` is the key every service checks first. The page's proxy and its own api send it as `x-client-key` on everything they forward or call, and `make types` sends it with each download, so a browser never sees it. The service checks it too, and the deploy's `Words` step reads it from the secret named in the `_CLIENT_KEY_SECRET` substitution. It is the key of the environment the URLs point at.
-- `KICL_API_URL`, `KICL_DESIGN_URL` and `KICL_I18N_URL` are the roots of the units the page places at `/api/client`, `/design` and `/i18n`, and where `make types` downloads their types. `KICL_CORE_URL` is core, for `/assets`. `KICL_MUSIC_VISUALISER_URL` is this repo's own service, for `/music-visualiser` and `/files`.
+- `KICL_API_URL`, `KICL_DESIGN_URL` and `KICL_I18N_URL` are the roots of the units the page places at `/api/client`, `/design` and `/i18n`, and where `make types` downloads their types. `KICL_CORE_URL` is core, for `/assets`. `KICL_MUSIC_VISUALISER_URL` is this repo's own service, for `/music-visualiser` and `/files`. `make words` sends this repo's English to `KICL_I18N_URL` too.
 - `GOOGLE_STORAGE_BUCKET_ID` is the bucket this service streams the tracks from, under `music-visualiser/`. Locally it reads it with your own gcloud credentials (`gcloud auth application-default login`).
-- `I18N_URL` is the local Ki.CL-i18n service that `make words` sends this repo's English to.
 
 ## Server
 

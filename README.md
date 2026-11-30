@@ -195,7 +195,7 @@ service account needs to read it.
 The `Words` step runs `scripts/words.mjs`, which sends `Client/src/locales` to Ki.CL-i18n before the deploy. Dev's
 Ki.CL-i18n translates what's new at once, and production's copies dev's translations, so a change reaches dev first. A
 failed send doesn't stop the deploy, and the nightly run fills in what's missing. Locally, `make words` sends the same
-files to `I18N_URL` in `.env`, and `make words.prune` removes keys the code no longer reads.
+files to `KICL_I18N_URL` in `.env`, and `make words.prune` removes keys the code no longer reads.
 
 ## License
 
