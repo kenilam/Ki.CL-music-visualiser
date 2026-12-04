@@ -4,7 +4,7 @@
   "description": "Ki.CL music visualiser: lo-fi tracks drawn as they play",
   "type": "module",
   "private": true,
-  "packageManager": "yarn@4.17.1",
+  "packageManager": "yarn@4.19.0",
   "engines": {
     "node": ">=24"
   },
