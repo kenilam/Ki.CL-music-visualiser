@@ -5,9 +5,9 @@ __metadata:
   version: 10
   cacheKey: 10c0
 
-"@apollo/client@npm:4.2.8":
-  version: 4.2.8
-  resolution: "@apollo/client@npm:4.2.8"
+"@apollo/client@npm:4.3.9":
+  version: 4.3.9
+  resolution: "@apollo/client@npm:4.3.9"
   dependencies:
     "@graphql-typed-document-node/core": "npm:^3.1.1"
     "@wry/caches": "npm:^1.0.0"
@@ -32,7 +32,7 @@ __metadata:
       optional: true
     subscriptions-transport-ws:
       optional: true
-  checksum: 10c0/ec98549965edc40eba5bd869f2633e6b1097ba5a87d92eb2d0325d8079663ca16cf856e1b1e7767bce47c0d9f617bcf82442fc6dcb3a00b28806be781b827c0a
+  checksum: 10c0/f97db997f1d4acedb226584f3c10b088fd59d1e6ae228d568406e1397d127a1440a82b7b3cdd8b308a4328a4d7157c21b36486f59827982852127391f1f4edf1
   languageName: node
   linkType: hard
 
@@ -2550,7 +2550,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "client@workspace:Client"
   dependencies:
-    "@apollo/client": "npm:4.2.8"
+    "@apollo/client": "npm:4.3.9"
     "@graphql-hive/gateway-runtime": "npm:^2.14.2"
     "@graphql-mesh/transport-http": "npm:^1.2.7"
     "@graphql-mesh/transport-ws": "npm:^2.1.3"
