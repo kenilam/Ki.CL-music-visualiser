@@ -65,7 +65,7 @@ Client/src/
           article/     the picture, and the gate or the player over it
   preview/             exposed as ./preview: the picture with nothing playing
   app.tsx              the page this repo serves on its own, around the remote
-  session/             the page's own session gate
+  session/             the page's session check, and its renewals and ended notice
 Server/
   index.ts             the built remote at /client, the tracks at /files
   storage/             the bucket, and a handler that answers byte ranges
