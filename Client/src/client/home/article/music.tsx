@@ -24,7 +24,9 @@ const Music: React.FunctionComponent = () => {
         </Markdown>
       </Text>
       <Text is='p'>{t('article.music.hosting')}</Text>
-      <Text is='p'>{t('article.music.others')}</Text>
+      <Text is='p'>
+        <Markdown>{t('article.music.others')}</Markdown>
+      </Text>
       <Text is='p'>{t('article.music.generated')}</Text>
     </Details>
   );

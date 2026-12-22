@@ -18,8 +18,8 @@
     "music": {
       "generated": "Before it played recorded tracks, the page generated its own music: a seeded synth playing chords and a melody over sampled piano. It was a lot of code to keep one station running, and I never got the piano samples into the bucket anyway, so I cut it.",
       "hosting": "I host them because a page can only analyze audio from its own origin, or from a server that explicitly allows it. Streamed from anywhere else, the tracks would play but the analyzer would get nothing.",
-      "others": "I looked at Audius and Jamendo first because their catalogs are much bigger. The machines I built this on couldn’t reach either service, so I went with a collection I could host myself.",
-      "source": "The tracks come from [$t(collection)]({{url}}): {{tracks}} tracks Bilal Tahir generated with Suno and released into the public domain. I copied them into the site’s storage bucket and serve them from there."
+      "others": "I looked at [Audius](https://audius.co/) and [Jamendo](https://www.jamendo.com/) first because their catalogs are much bigger. The machines I built this on couldn’t reach either service, so I went with a collection I could host myself.",
+      "source": "The tracks come from [$t(collection)]({{url}}): {{tracks}} tracks Bilal Tahir generated with [Suno](https://suno.com/) and released into the public domain. I copied them into the site’s storage bucket and serve them from there."
     },
     "picture": {
       "analyser": "For each frame, the page reads a few values from the audio analyzer: overall energy, low, mid and high frequency energy, brightness, and whether a note just landed. It also passes the shader a {{bands}}-band spectrum as a texture.",
