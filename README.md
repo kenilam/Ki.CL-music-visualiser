@@ -154,8 +154,8 @@ Server/
 `Client/src/locales/en-US/music-visualiser.json`, sent to Ki.CL-i18n by the `Words` step before each deploy, and by
 `make words` to the local service. `experiment` and `description` are the name and the one-line description; Ki.CL
 reads both from this namespace for its cards and link previews, so those two keys are part of this unit's public
-contract, like its exposed modules. The description has no number in it, since the host can't fill one in; the page's
-own summary counts the scenes and the tracks.
+contract, like its exposed modules. `summary` is part of it too, a paragraph Ki.CL writes for a reader that can't run the page. Neither has a number
+in it, since the host can't fill one in; the page's own `banner` line counts the scenes and the tracks.
 
 ## Where the music comes from
 

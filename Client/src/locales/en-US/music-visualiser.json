@@ -34,6 +34,7 @@
     }
   },
   "attribution": "$t(collection) by Bilal Tahir · CC0",
+  "banner": "{{scenes}} animated visuals that react to lo-fi music as it plays.",
   "category_activities": "Focus, Rituals & Daily Routines",
   "category_ambient_lofi": "Ambient Drift & Dreamscapes",
   "category_asian_lofi": "Asian & Zen Lo-Fi",
@@ -57,7 +58,7 @@
   "session_guest": "Your session ended, so you're browsing as a guest. Sign in again to use your account.",
   "source": "$t(collection) · {{category}}",
   "status_copied": "Link copied",
-  "summary": "{{scenes}} animated visuals that react to lo-fi music as it plays.",
+  "summary": "Music Visualizer plays lo-fi tracks and draws a picture that moves with them. The page reads a few numbers from the audio on each frame, such as energy, brightness and whether a note just landed, and feeds them to one fragment shader that blends between scenes. There’s no machine learning and no server doing the work. Every track has its own URL, so back, forward and shared links work.",
   "title_address": "The URL controls the player",
   "title_data": "Where the data comes from",
   "title_how_it_was_made": "How it was made",
