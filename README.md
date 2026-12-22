@@ -159,12 +159,15 @@ own summary counts the scenes and the tracks.
 
 ## Where the music comes from
 
-Research done in September 2026. The constraint that decides everything: an
-`<audio>` element plays almost anything, but the Web Audio analyzer can only
-read a stream whose server sends `Access-Control-Allow-Origin`, or one
-proxied through our own origin.
+The tracks are Open Lo-Fi, streamed by this unit's own service. An `<audio>`
+element plays almost anything, but the Web Audio analyzer can only read a
+stream whose server sends `Access-Control-Allow-Origin`, or one proxied
+through our own origin, so the music has to be hosted here or come from a
+service that allows it.
 
-Recommended, in order:
+The rest is research from September 2026 into the services that do. None of
+them is in use. If the catalog needs to grow, these are the two to try, in
+order:
 
 1. **Audius**. Free, open API, no key needed to read or stream. Base
    `https://api.audius.co/v1`, pass `app_name`. Endpoints for search,
