@@ -52,7 +52,7 @@ const Words: React.FunctionComponent = () => {
           {t('experiment')}
         </Heading>
         <Text className='kicl-max-inline-size-columns-8' is='p'>
-          {t('summary', {
+          {t('banner', {
             scenes: SCENES.length,
             tracks: TOTAL,
           })}
