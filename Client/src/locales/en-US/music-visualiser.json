@@ -23,7 +23,7 @@
     },
     "picture": {
       "analyser": "For each frame, the page reads a few values from the audio analyzer: overall energy, low, mid and high frequency energy, brightness, and whether a note just landed. It also passes the shader a {{bands}}-band spectrum as a texture.",
-      "colours": "The colors come from the stylesheet, a background and up to six colors for each theme, so the picture follows the light and dark themes. A Bayer dither on top matches the home page’s background.",
+      "colours": "The colors come from the stylesheet, a background and up to six colors for each theme, so the picture follows the light and dark themes. A Bayer dither on top matches the background of Ki.CL’s home page.",
       "dwell": "A scene normally stays up for 24 to 38 seconds. If the music moves into a new section, it can change sooner, and the cut waits up to two and a half seconds for a note so it lands with the music.",
       "random": "The next scene is random, and each track gets its own camera drift and a warmer or cooler lean. An earlier version picked scenes by genre. I dropped that because it was more code and the result didn’t look any better.",
       "scenes": "The picture is one fragment shader with {{scenes}} scenes (pools, clouds, rings, bars, a tunnel, a hive, a bloom and a few others). It blends between two of them at a time."
