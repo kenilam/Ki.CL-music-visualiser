@@ -112,34 +112,33 @@ Server/
   lasts about thirty on average, and it waits a couple of seconds for an
   onset so the cut lands on a note. Crossfade is six seconds, and the last
   four scenes shown are not drawn again.
-- **Scenes.** Fourteen, all in one shader: `pools` (drifting ellipses of ink, bass swells them),
-  `clouds` (billowing masses on a slow wind, lit edges and shaded bellies),
-  `rings` (each onset starts a ring from the center), `bars` (the spectrum
-  as mirrored columns), `halo` (the spectrum around a circle), `wave` (lines
-  summed from six bands, so they swell without jitter), `tunnel` (rings
-  receding to a wandering point, walls lit by the spectrum), `kaleidoscope`
-  (six mirrored wedges of warped noise), `stars` (three drifting layers of
-  points, each listening to one band), `terrain` (ridges one behind another,
-  raised by the spectrum), `hive` (a hexagonal tiling of nested hexagons,
-  the inks spiralling out in arms), `orb` (a sphere in three
-  dimensions, ray-marched, its surface crumpled by 3D noise and drawn as a
-  mesh that rides the bumps, the camera orbiting it in perspective with
-  the far side showing through; it breathes with the bass and glows with
-  the energy), `bloom` (a dark core with a bright rim, a translucent
-  petal of every ink pushed out by the spectrum, spokes as long as their
-  band, two wandering loops, dust in the core and fine-lined sheets at the
-  edges) and `mandala` (rings of six mirrored petals drifting slowly
-  outward from a small star, each ring a larger version of the one inside
-  it, so the picture zooms in without end, each petal a thick outline
-  around a thin line and a stack of chevrons pointing at the center; the
-  bass thickens the outlines and the spectrum thickens the chevrons at each
-  radius). Every scene but pools and rings sits under a slow camera - a
-  spin, a sway, a breathing zoom and a drift, each scene taking as much of
-  each as it can bear - phased by a seed drawn per track, so no two tracks
-  move alike. The spectrum reaches them as a 128-band texture, each band
-  eased and shown against its own recent peak. Color is inks over paper in Oklab with a light ordered
-  dither, matching the home background. The palette comes from custom
-  properties in `visualiser/styles.scss`, per theme.
+- **Scenes.** Fourteen, all in one shader:
+
+  | Scene | What it draws |
+  | --- | --- |
+  | `pools` | Drifting ellipses of ink. The bass swells them. |
+  | `clouds` | Cloud shapes drifting sideways, light at the edges and dark underneath. |
+  | `rings` | A ring from the center for each onset. |
+  | `bars` | The spectrum as mirrored columns. |
+  | `halo` | The spectrum around a circle. |
+  | `wave` | Lines summed from six bands, so they swell without jitter. |
+  | `tunnel` | Rings receding to a wandering point, with walls lit by the spectrum. |
+  | `kaleidoscope` | Six mirrored wedges of warped noise. |
+  | `stars` | Three drifting layers of points, each following one band. |
+  | `terrain` | Ridges one behind another, raised by the spectrum. |
+  | `hive` | A hexagonal tiling of nested hexagons, with the inks spiralling out in arms. |
+  | `orb` | A ray-marched sphere, its surface crumpled by 3D noise and drawn as a mesh. The camera orbits it in perspective and the far side shows through. The bass scales it and the energy brightens it. |
+  | `bloom` | A dark core with a bright rim, a translucent petal of every ink pushed out by the spectrum, spokes as long as their band, two wandering loops, dust in the core and fine-lined sheets at the edges. |
+  | `mandala` | Rings of six mirrored petals drifting outward from a small star, each ring a larger version of the one inside it. Each petal is a thick outline around a thin line and a stack of chevrons pointing at the center. The bass thickens the outlines and the spectrum thickens the chevrons at each radius. |
+
+  Every scene but `pools` and `rings` sits under a slow camera: a spin, a
+  sway, a zoom in and out and a drift, each scene taking as much of each as
+  suits it. A seed drawn per track sets the camera's phase, so each track
+  moves differently. The spectrum reaches the scenes as a 128-band texture,
+  each band eased and shown against its own recent peak. Color is inks over
+  paper in Oklab with a light ordered dither, matching the home background.
+  The palette comes from custom properties in `visualiser/styles.scss`, per
+  theme.
 - **Gate and controls.** The gate's play link is the one gesture the
   browser needs before audio may start. On `/play`: title, category,
   attribution, pause, skip, copy link, volume; the first three are links.
@@ -159,12 +158,15 @@ in it, since the host can't fill one in; the page's own `banner` line counts the
 
 ## Where the music comes from
 
-Research done in September 2026. The constraint that decides everything: an
-`<audio>` element plays almost anything, but the Web Audio analyzer can only
-read a stream whose server sends `Access-Control-Allow-Origin`, or one
-proxied through our own origin.
+The tracks are Open Lo-Fi, streamed by this unit's own service. An `<audio>`
+element plays almost anything, but the Web Audio analyzer can only read a
+stream whose server sends `Access-Control-Allow-Origin`, or one proxied
+through our own origin, so the music has to be hosted here or come from a
+service that allows it.
 
-Recommended, in order:
+The rest is research from September 2026 into the services that do. None of
+them is in use. If the catalog needs to grow, these are the two to try, in
+order:
 
 1. **Audius**. Free, open API, no key needed to read or stream. Base
    `https://api.audius.co/v1`, pass `app_name`. Endpoints for search,
