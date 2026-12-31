@@ -1,22 +1,23 @@
 import React from 'react';
 
-// Components
-import { Details, Markdown, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Partials
+import {
+  Paragraph,
+  Section,
+} from 'music-visualiser/client/home/article/context';
 
 /** Where the data comes from: a catalogue compiled into the page. */
 const Data: React.FunctionComponent = () => {
   const { t } = useTranslation('music-visualiser');
 
   return (
-    <Details heading='h3' summary={t('title', { context: 'data' })}>
-      <Text is='p'>
-        <Markdown>{t('article.data.route')}</Markdown>
-      </Text>
-      <Text is='p'>{t('article.data.graphql')}</Text>
-    </Details>
+    <Section title={t('title', { context: 'data' })}>
+      <Paragraph>{t('article.data.route')}</Paragraph>
+      <Paragraph>{t('article.data.graphql')}</Paragraph>
+    </Section>
   );
 };
 
