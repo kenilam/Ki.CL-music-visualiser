@@ -1,10 +1,13 @@
 import React from 'react';
 
-// Components
-import { Details, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Partials
+import {
+  Paragraph,
+  Section,
+} from 'music-visualiser/client/home/article/context';
 
 // Constants
 import { SPECTRUM_BANDS } from 'music-visualiser/features';
@@ -15,17 +18,17 @@ const Picture: React.FunctionComponent = () => {
   const { t } = useTranslation('music-visualiser');
 
   return (
-    <Details heading='h3' summary={t('title', { context: 'picture' })}>
-      <Text is='p'>
+    <Section title={t('title', { context: 'picture' })}>
+      <Paragraph>
         {t('article.picture.scenes', { scenes: SCENES.length })}
-      </Text>
-      <Text is='p'>
+      </Paragraph>
+      <Paragraph>
         {t('article.picture.analyser', { bands: SPECTRUM_BANDS })}
-      </Text>
-      <Text is='p'>{t('article.picture.dwell')}</Text>
-      <Text is='p'>{t('article.picture.random')}</Text>
-      <Text is='p'>{t('article.picture.colours')}</Text>
-    </Details>
+      </Paragraph>
+      <Paragraph>{t('article.picture.dwell')}</Paragraph>
+      <Paragraph>{t('article.picture.random')}</Paragraph>
+      <Paragraph>{t('article.picture.colours')}</Paragraph>
+    </Section>
   );
 };
 

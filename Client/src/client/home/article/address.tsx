@@ -1,25 +1,24 @@
 import React from 'react';
 
-// Components
-import { Details, Markdown, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Partials
+import {
+  Paragraph,
+  Section,
+} from 'music-visualiser/client/home/article/context';
 
 /** The address is the player: `/play`, pause and skip as links. */
 const Address: React.FunctionComponent = () => {
   const { t } = useTranslation('music-visualiser');
 
   return (
-    <Details heading='h3' summary={t('title', { context: 'address' })}>
-      <Text is='p'>
-        <Markdown>{t('article.address.play')}</Markdown>
-      </Text>
-      <Text is='p'>
-        <Markdown>{t('article.address.gesture')}</Markdown>
-      </Text>
-      <Text is='p'>{t('article.address.crossfade')}</Text>
-    </Details>
+    <Section title={t('title', { context: 'address' })}>
+      <Paragraph>{t('article.address.play')}</Paragraph>
+      <Paragraph>{t('article.address.gesture')}</Paragraph>
+      <Paragraph>{t('article.address.crossfade')}</Paragraph>
+    </Section>
   );
 };
 
